@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ cmake libopencv-dev libopenmpi-dev openmpi-bin ffmpeg python3
+
+      - name: Keep the model between runs
+        uses: actions/cache@v5
+        with:
+          path: models
+          key: model-${{ hashFiles('scripts/prepare_data.py') }}
+
+      # Also checks the checksum of a model that came from the cache.
+      - name: Get the model
+        run: python3 scripts/prepare_data.py
+
+      - name: Build
+        run: |
+          cmake -B build -DDETECT_WERROR=ON
+          cmake --build build -j4
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Core tests with AddressSanitizer and UBSan
+        run: |
+          cmake -B build/sanitized -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all"
+          cmake --build build/sanitized -j4 --target test_core
+          ctest --test-dir build/sanitized --output-on-failure -R '^core$'

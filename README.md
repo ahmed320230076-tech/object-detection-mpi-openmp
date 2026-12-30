@@ -1,5 +1,7 @@
 # Parallel object detection with MPI and OpenMP
 
+[![tests](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
+
 Finds cars, people and other objects in traffic video with a MobileNet SSD network, and
 compares three ways of running it in C++:
 
@@ -144,7 +146,7 @@ clock stops when the slowest rank is done.
 
 - Model: [MobileNet-SSD](https://github.com/chuanqi305/MobileNet-SSD) by chuanqi305, downloaded
   from [this copy](https://github.com/djmv/MobilNet_SSD_opencv).
-- Video in the demo image: free stock footage from [Pixabay](https://pixabay.com).
+- Video in the demo image: free stock footage from [Pixabay](https://pixabay.com), under the [Pixabay Content License](https://pixabay.com/service/license-summary/).
 
 This began as my final project for a Parallel and Distributed Computing course.
 

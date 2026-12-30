@@ -2,6 +2,8 @@
 
 [![tests](../../actions/workflows/ci.yml/badge.svg)](../../actions/workflows/ci.yml)
 
+This is the newer version. The [first version](https://github.com/ahmed320230076-tech/parallel-object-detection) is still online.
+
 Finds cars, people and other objects in traffic video with a MobileNet SSD network, and
 compares three ways of running it in C++:
 
